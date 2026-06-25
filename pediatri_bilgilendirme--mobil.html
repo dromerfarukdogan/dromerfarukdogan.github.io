@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0F6E56">
+<title>Pediatri Bilgilendirme — Uzm. Dr. Ömer Faruk Doğan</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:16px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#F5F5F0;color:#1a1a1a;min-height:100vh;overflow-x:hidden}
+:root{
+  --teal:#0F6E56;--teal-l:#E1F5EE;--teal-s:#9FE1CB;--teal-d:#085041;
+  --blue:#185FA5;--blue-l:#E6F1FB;
+  --amber:#854F0B;--amber-l:#FAEEDA;
+  --coral:#993C1D;--coral-l:#FAECE7;
+  --purple:#534AB7;--purple-l:#EEEDFE;
+  --green:#3B6D11;--green-l:#EAF3DE;
+  --red:#A32D2D;--red-l:#FCEBEB;
+  --gray-l:#F1EFE8;--muted:#5F5E5A;
+  --border:rgba(0,0,0,0.1);--white:#fff;--r:14px;--rs:8px
+}
+
+/* ── HEADER ── */
+.hdr{background:var(--teal);padding:env(safe-area-inset-top,0) 0 0;position:sticky;top:0;z-index:100}
+.hdr-inner{display:flex;align-items:center;gap:10px;padding:12px 16px}
+.hdr-back{background:rgba(255,255,255,0.2);border:none;border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:20px;flex-shrink:0;display:none}
+.hdr-title{font-size:15px;font-weight:700;color:#fff;line-height:1.25;flex:1}
+.hdr-sub{font-size:11px;color:rgba(255,255,255,0.75);font-weight:500}
+
+/* ── HOME HERO ── */
+.hero{background:var(--teal);padding:0 16px 20px;text-align:center}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.18);color:#fff;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:8px}
+.hero h1{font-size:20px;font-weight:800;color:#fff;line-height:1.2}
+.hero p{font-size:13px;color:rgba(255,255,255,0.8);margin-top:4px;font-weight:500}
+
+/* ── NAV GRID ── */
+.nav-wrap{padding:16px 12px 80px;max-width:500px;margin:0 auto}
+.nav-label{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;padding-left:2px}
+.nav-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nav-full{grid-column:1/-1}
+.nav-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:14px 12px;cursor:pointer;display:flex;align-items:flex-start;gap:10px;text-decoration:none;color:inherit;transition:transform .1s,box-shadow .1s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.nav-card:active{transform:scale(.97);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.nav-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.nav-text strong{display:block;font-size:13px;font-weight:700;line-height:1.3;color:#1a1a1a}
+.nav-text span{font-size:11px;color:var(--muted);font-weight:500;line-height:1.3;display:block;margin-top:2px}
+.ic-teal{background:var(--teal-l)}
+.ic-blue{background:var(--blue-l)}
+.ic-amber{background:var(--amber-l)}
+.ic-coral{background:var(--coral-l)}
+.ic-purple{background:var(--purple-l)}
+.ic-green{background:var(--green-l)}
+.ic-red{background:var(--red-l)}
+
+/* ── PAGE CONTENT ── */
+.page{display:none;padding-bottom:80px}
+.page.active{display:block}
+.cb{padding:12px 12px 0}
+
+/* ── CARDS ── */
+.sc{background:var(--white);border:1px solid var(--border);border-radius:var(--r);margin-bottom:12px;overflow:hidden}
+.sc-head{padding:12px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border)}
+.sc-head .ei{font-size:19px}
+.sc-head h3{font-size:14px;font-weight:700;color:#1a1a1a;line-height:1.25}
+.sc-body{padding:12px 14px}
+.sc-body p,.sc-body li{font-size:14px;line-height:1.65;color:#222;font-weight:500}
+.sc-body ul{list-style:none;padding:0}
+.sc-body ul li{padding:3px 0 3px 16px;position:relative}
+.sc-body ul li::before{content:'·';position:absolute;left:4px;color:var(--muted);font-size:18px;line-height:1}
+.sc-body ul li+li{margin-top:1px}
+.sub-label{font-size:13px;font-weight:700;color:#1a1a1a;margin:10px 0 4px}
+.sub-label:first-child{margin-top:0}
+
+/* ── ALERTS ── */
+.al{border-radius:var(--rs);padding:11px 13px;font-size:13.5px;font-weight:500;line-height:1.55;margin-bottom:10px;border:1px solid}
+.al strong{font-weight:700;display:block;margin-bottom:3px;font-size:13px}
+.al-danger{background:var(--red-l);border-color:#F7C1C1;color:var(--red)}
+.al-success{background:var(--green-l);border-color:#C0DD97;color:var(--green)}
+.al-warn{background:var(--amber-l);border-color:#FAC775;color:var(--amber)}
+.al-info{background:var(--blue-l);border-color:#B5D4F4;color:var(--blue)}
+.al-teal{background:var(--teal-l);border-color:var(--teal-s);color:var(--teal)}
+
+/* ── TABLES ── */
+.tw{overflow-x:auto;border-radius:var(--rs);border:1px solid var(--border);margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:280px}
+thead th{background:var(--gray-l);padding:8px 9px;text-align:left;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:8px 9px;border-bottom:1px solid rgba(0,0,0,.05);vertical-align:top;line-height:1.45;font-weight:500;color:#1a1a1a}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even) td{background:rgba(0,0,0,.015)}
+
+/* ── TABS ── */
+.tab-row{display:flex;gap:7px;margin-bottom:12px;overflow-x:auto;padding-bottom:2px;-ms-overflow-style:none;scrollbar-width:none}
+.tab-row::-webkit-scrollbar{display:none}
+.tab-btn{background:var(--white);border:1.5px solid var(--border);border-radius:999px;padding:7px 16px;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;color:var(--muted);font-family:inherit;transition:all .15s;touch-action:manipulation}
+.tab-btn.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+
+/* ── STAT PILLS ── */
+.stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
+.stat-pill{border-radius:var(--rs);padding:10px 8px;text-align:center}
+.stat-pill .sv{font-size:18px;font-weight:800;display:block}
+.stat-pill .sl{font-size:10.5px;font-weight:600;display:block;margin-top:2px}
+
+/* ── DOCTOR NOTE ── */
+.dnote{background:var(--teal-l);border:1px solid var(--teal-s);border-radius:var(--r);padding:13px 14px;margin-top:12px;font-size:13.5px;font-weight:500;color:var(--teal-d);line-height:1.6}
+.dnote strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;color:var(--teal);font-weight:700}
+
+/* ── FOOTER ── */
+.footer{text-align:center;padding:20px 16px 32px;font-size:11.5px;color:var(--muted);font-weight:500;border-top:1px solid var(--border);margin-top:4px;line-height:1.6}
+
+/* ── MISC ── */
+#home{display:block}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:340px){
+  .nav-grid{grid-template-columns:1fr}
+  .nav-full{grid-column:1}
+  .two-col{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr" id="hdr">
+  <div class="hdr-inner">
+    <button class="hdr-back" id="hdr-back" onclick="showHome()" aria-label="Geri">&#8592;</button>
+    <div>
+      <div class="hdr-title" id="hdr-title">Uzm. Dr. Ömer Faruk Doğan</div>
+      <div class="hdr-sub" id="hdr-sub">Çocuk Sağlığı ve Hastalıkları Uzmanı</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ HOME ══════════════════ -->
+<div id="home">
+  <div class="hero">
+    <div class="hero-badge">🏥 Hasta Bilgilendirme</div>
+    <h1>Pediatri Polikliniği</h1>
+    <p>Bilgilendirmek istediğiniz konuyu seçin</p>
+  </div>
+  <div class="nav-wrap">
+    <div class="nav-label">Bilgilendirme Konuları</div>
+    <div class="nav-grid">
+
+      <a class="nav-card" onclick="showPage('inek','İnek Sütü Alerjisi','Belirtiler, diyet ve takip')" href="javascript:void(0)">
+        <div class="nav-icon ic-coral">🥛</div>
+        <div class="nav-text"><strong>İnek Sütü Alerjisi</strong><span>Belirtiler, diyet ve takip</span></div>
+      </a>
+
+      <a class="nav-card" onclick="showPage('gaz','Gazlı Bebek','Aile önerileri ve teknikler')" href="javascript:void(0)">
+        <div class="nav-icon ic-amber">💨</div>
+        <div class="nav-text"><strong>Gazlı Bebek</strong><span>Aile önerileri ve teknikler</span></div>
+      </a>
+
+      <a class="nav-card" onclick="showPage('rinit','Mevsimsel Alerjik Rinit','Tedavi ve takip süreci')" href="javascript:void(0)">
+        <div class="nav-icon ic-blue">🌸</div>
+        <div class="nav-text"><strong>Alerjik Rinit</strong><span>Tedavi ve takip süreci</span></div>
+      </a>
+
+      <a class="nav-card" onclick="showPage('geniz','Geniz Eti (Adenoid)','Genel bilgilendirme')" href="javascript:void(0)">
+        <div class="nav-icon ic-purple">👃</div>
+        <div class="nav-text"><strong>Geniz Eti</strong><span>Adenoid bilgilendirme</span></div>
+      </a>
+
+      <a class="nav-card" onclick="showPage('gelisim','Büyüme & Gelişme Takibi','Persentil ve değerlendirme')" href="javascript:void(0)">
+        <div class="nav-icon ic-green">📏</div>
+        <div class="nav-text"><strong>Büyüme & Gelişme</strong><span>Persentil ve izlem</span></div>
+      </a>
+
+      <a class="nav-card" onclick="showPage('beslenme','Bebek Beslenme Önerileri','6–24 ay rehberi')" href="javascript:void(0)">
+        <div class="nav-icon ic-teal">🍼</div>
+        <div class="nav-text"><strong>Aylara Göre Beslenme</strong><span>6–24 ay rehberi</span></div>
+      </a>
+
+      <a class="nav-card nav-full" onclick="showPage('asi','Rota & Menenjit Aşıları','Aşı bilgilendirmesi')" href="javascript:void(0)">
+        <div class="nav-icon ic-red">💉</div>
+        <div class="nav-text"><strong>Rota & Menenjit Aşıları</strong><span>Aşı bilgilendirmesi ve yan etkiler</span></div>
+      </a>
+
+    </div>
+    <div class="footer">
+      Uzm. Dr. Ömer Faruk Doğan · Çocuk Sağlığı ve Hastalıkları Uzmanı<br>
+      Bu sayfa genel bilgilendirme amaçlıdır. Bireysel değerlendirme için hekiminize danışınız.
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ İNEK SÜTÜ ALERJİSİ ══════════════════ -->
+<div id="inek" class="page">
+<div class="cb">
+
+  <div class="al al-warn">
+    <strong>⚠️ Neden Önemli?</strong>
+    İnek sütü alerjisi bebekliğin en sık besin alerjisidir. Erken tanı ve doğru diyet ile yönetilebilir. Çoğu çocuk 3–5 yaşında bu alerjisini aşar.
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--amber-l)"><span class="ei">🔍</span><h3>Belirtiler</h3></div>
+    <div class="sc-body">
+      <p class="sub-label">Cilt</p>
+      <ul><li>Kızarıklık, kuruluk, egzama</li><li>Kurdeşen (ürtiker)</li><li>Ağız çevresinde şişlik</li></ul>
+      <p class="sub-label">Sindirim</p>
+      <ul><li>Kolik ağlaması, huzursuzluk</li><li>Kusma, ishal veya kabızlık</li><li>Dışkıda kan veya mukus</li><li>Gelişme geriliği (ağır vakalarda)</li></ul>
+      <p class="sub-label">Solunum</p>
+      <ul><li>Sürekli burun akıntısı veya tıkanıklığı</li><li>Öksürük, hırıltı</li></ul>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--green-l)"><span class="ei">🥗</span><h3>Beslenme Önerileri</h3></div>
+    <div class="sc-body">
+      <div class="al al-success">
+        <strong>✅ Anne sütü alan bebek</strong>
+        Anne sütü devam ettirilmelidir. Anne; süt, yoğurt, peynir, tereyağı ve kefiri diyetinden çıkarmalıdır.
+      </div>
+      <div class="al al-info" style="margin-bottom:0">
+        <strong>ℹ️ Mama ile beslenen bebek</strong>
+        Doktor önerisiyle kapsamlı hidrolize veya amino asit bazlı hipoalerjenik mama kullanılmalıdır. Normal formül veya keçi sütü verilemez.
+      </div>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--red-l)"><span class="ei">🚫</span><h3>Kaçınılması Gerekenler</h3></div>
+    <div class="sc-body">
+      <ul>
+        <li>Süt, yoğurt, peynir, tereyağı, kefir</li>
+        <li>Kazein veya whey içeren ürünler</li>
+        <li>Sütlü ekmek, bisküvi, çikolata, dondurma</li>
+        <li>Keçi ve koyun sütü (çapraz reaksiyon riski)</li>
+      </ul>
+      <p style="margin-top:8px;font-size:12.5px;color:var(--muted)">Etiketlerde "laktoz" değil "süt proteini" arayın. Laktoz intoleransı ayrı bir durumdur.</p>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--blue-l)"><span class="ei">📅</span><h3>Takip Süreci</h3></div>
+    <div class="sc-body">
+      <ul>
+        <li>Semptomlar genellikle 2–4 hafta içinde düzelir</li>
+        <li>Doktor kontrolünde 6 aylık aralarla tolerans testi</li>
+        <li>Çoğu bebek 12–24. ayda diyet genişletmeye başlar</li>
+        <li>Ciddi alerjik reaksiyon (anafilaksi) varsa acil başvurun</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="dnote"><strong>Hekimden Not</strong>Tanı ve diyet planlaması mutlaka uzman hekiminiz tarafından yapılmalıdır. Kendi kendinize süt elimine etmeden önce randevu alınız.</div>
+
+</div></div>
+
+<!-- ══════════════════ GAZ ══════════════════ -->
+<div id="gaz" class="page">
+<div class="cb">
+
+  <div class="al al-info">
+    <strong>ℹ️ Genel Bilgi</strong>
+    Gaz ağrısı özellikle ilk 3 ayda çok sık görülür. Bebeğin sindirim sistemi henüz gelişmektedir. Sabır ve doğru tekniklerle rahatlatılabilir.
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--amber-l)"><span class="ei">🍼</span><h3>Beslenme Önerileri</h3></div>
+    <div class="sc-body">
+      <ul>
+        <li>Memeyi veya biberon ucunu doğru tuttuğundan emin olun; hava yutmaması için dik açıyla tutun</li>
+        <li>Biberon kullanıyorsanız anti-kolik uçlu biberon tercih edin</li>
+        <li>Beslenme sırasında ara ara durdurarak gaz çıkarın</li>
+        <li>Beslenmeden sonra 15–20 dakika dik tutun, hemen yatırmayın</li>
+        <li>Emziren anne; lahana, brokoli, soğan, sarımsak tüketimini azaltmayı deneyebilir</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--green-l)"><span class="ei">🤲</span><h3>Gaz Çıkarma Teknikleri</h3></div>
+    <div class="sc-body">
+      <p class="sub-label">Sırt sıvazlama</p>
+      <ul><li>Bebeği omzunuza dayayın, sırtını aşağıdan yukarıya nazikçe sıvazlayın</li></ul>
+      <p class="sub-label">Diz üzeri yöntemi</p>
+      <ul><li>Karnı aşağı dizinize yatırın, sırtını yavaşça ovalayın</li></ul>
+      <p class="sub-label">Bisiklet egzersizi</p>
+      <ul><li>Sırt üstü yatırın, bacaklarını bisiklet çevirir gibi döngüsel hareket ettirin (günde 2–3 kez)</li></ul>
+      <p class="sub-label">Karın masajı</p>
+      <ul><li>Göbek çevresinde saat yönünde, nazik dairesel hareketler</li><li>Beslenmeden en az 30 dakika sonra uygulayın</li></ul>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--teal-l)"><span class="ei">🛁</span><h3>Rahatlatıcı Yöntemler</h3></div>
+    <div class="sc-body">
+      <ul>
+        <li>Ilık banyo kasılmaları gevşetir</li>
+        <li>Hafif ısıtılmış bez karna nazikçe uygulanabilir (çok sıcak olmayacak şekilde)</li>
+        <li>Hafif ritmik sallanma veya kısa araç turu sakinleştirebilir</li>
+        <li>Beyaz gürültü (su veya saç kurutma makinesi sesi) etkili olabilir</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--red-l)"><span class="ei">⚠️</span><h3>Doktora Başvurun</h3></div>
+    <div class="sc-body">
+      <ul>
+        <li>Ateş eşlik ediyorsa (38°C üzeri)</li>
+        <li>Kanlı veya siyah dışkı varsa</li>
+        <li>Bebek beslenmeyi reddedip kilo almıyorsa</li>
+        <li>Karın belirgin biçimde şişmiş ve sertse</li>
+        <li>Uzun süreli çığlık tarzı ağlama ve renk değişikliği</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="dnote"><strong>Hekimden Not</strong>Gaz damlası veya probiyotik kullanımı öncesinde mutlaka hekiminize danışınız. Her bebek farklıdır; neyin işe yarayacağını birlikte belirleyelim.</div>
+
+</div></div>
+
+<!-- ══════════════════ ALERJİK RİNİT ══════════════════ -->
+<div id="rinit" class="page">
+<div class="cb">
+
+  <div class="al al-info">
+    <strong>🌸 Nedir?</strong>
+    Çiçek poleni, küf sporları gibi mevsimsel alerjenlerle temas sonucu gelişen; burun, göz ve boğaz belirtileriyle seyreden kronik alerjik bir hastalıktır.
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--blue-l)"><span class="ei">🔍</span><h3>Belirtiler</h3></div>
+    <div class="sc-body">
+      <div class="two-col">
+        <div>
+          <p class="sub-label">Burun</p>
+          <ul><li>Sulu akıntı</li><li>Tıkanıklık</li><li>Kaşıntı</li><li>Sık hapşırma</li></ul>
+        </div>
+        <div>
+          <p class="sub-label">Göz & Diğer</p>
+          <ul><li>Göz kızarıklığı</li><li>Göz sulanması</li><li>Boğaz kaşıntısı</li><li>Yorgunluk</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--green-l)"><span class="ei">💊</span><h3>Tedavi Basamakları</h3></div>
+    <div class="sc-body">
+      <div class="al al-success">
+        <strong>1. Tetikleyiciden Kaçınma</strong>
+        Polen mevsiminde sabah saatlerinde dışarı çıkışı sınırlayın. Yüksek rüzgarlı günlerde pencereyi kapalı tutun. Dışarıdan gelince giysileri değiştirin ve yüz yıkayın.
+      </div>
+      <div class="al al-info">
+        <strong>2. İlaç Tedavisi</strong>
+        Burun steroid spreyı (en etkili), oral antihistaminikler, alerjik konjonktivit için göz damlaları.
+      </div>
+      <div class="al al-warn" style="margin-bottom:0">
+        <strong>3. Alerjen İmmünoterapisi (Aşı Tedavisi)</strong>
+        Uzun vadeli çözüm, 3–5 yıl sürer. Doktorunuz uygun görürse planlanabilir.
+      </div>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--purple-l)"><span class="ei">📋</span><h3>Takip Planı</h3></div>
+    <div class="sc-body">
+      <ul>
+        <li>Tanı sonrası 4–6 hafta içinde kontrol</li>
+        <li>Mevsim öncesinde (bahar) profilaktik tedavi planlaması</li>
+        <li>Astım eşlik ediyorsa daha sık takip</li>
+        <li>Deri prick testi ile alerjen profili belirlenmesi</li>
+        <li>Okul performansı ve uyku kalitesi değerlendirilmesi</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--teal-l)"><span class="ei">🏠</span><h3>Evde Yapılabilecekler</h3></div>
+    <div class="sc-body">
+      <ul>
+        <li>Serum fizyolojik burun yıkama: günde 2 kez</li>
+        <li>HEPA filtreli hava temizleyici kullanımı</li>
+        <li>Evcil hayvanlarla temas sınırlandırılması</li>
+        <li>Polen takvimini takip etme (meteoroloji uygulamaları)</li>
+        <li>Araçta klima (pencere kapalı)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="dnote"><strong>Hekimden Not</strong>Alerjik rinit astımla birlikte seyredebilir. Nefes darlığı, hırıltı veya gece öksürüğü varsa mutlaka belirtin.</div>
+
+</div></div>
+
+<!-- ══════════════════ GENİZ ETİ ══════════════════ -->
+<div id="geniz" class="page">
+<div class="cb">
+
+  <div class="al al-warn">
+    <strong>👃 Geniz Eti Nedir?</strong>
+    Burun boşluğunun arka kısmında yer alan lenf doku kütleleridir. Vücudun doğal savunma sisteminin parçasıdır. Büyüdüklerinde sorun yaratabilirler.
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--purple-l)"><span class="ei">🔍</span><h3>Belirtiler</h3></div>
+    <div class="sc-body">
+      <ul>
+        <li>Sürekli ağızdan nefes alma</li>
+        <li>Horlama ve uyku bozukluğu</li>
+        <li>Gece soluk tutma (uyku apnesi)</li>
+        <li>Gündüz yorgunluğu ve dikkat eksikliği</li>
+        <li>Sık tekrarlayan kulak enfeksiyonu ve işitme güçlüğü</li>
+        <li>Kronik burun tıkanıklığı ve akıntı</li>
+        <li>Açık ağız, uzun yüz görünümü (uzun süreli vakalarda)</li>
+        <li>Yutmada güçlük veya burundan konuşma</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--blue-l)"><span class="ei">📊</span><h3>Tanı Nasıl Konur?</h3></div>
+    <div class="sc-body">
+      <ul>
+        <li>Klinik muayene ile ilk değerlendirme</li>
+        <li>KBB uzmanına yönlendirme</li>
+        <li>Burun endoskopisi veya lateral boyun grafisi</li>
+        <li>Uyku bozukluğu şüphesinde uyku testi</li>
+        <li>İşitme testi (odyogram)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--green-l)"><span class="ei">🩺</span><h3>Tedavi Seçenekleri</h3></div>
+    <div class="sc-body">
+      <div class="al al-success">
+        <strong>✅ Tıbbi (İlaç) Tedavi</strong>
+        Hafif-orta vakalarda burun steroid spreyı, alerji tedavisi ve tuz suyu yıkama ile küçülme sağlanabilir. 3–6 ay denenir.
+      </div>
+      <div class="al al-warn" style="margin-bottom:0">
+        <strong>🔪 Cerrahi (Adenoidektomi)</strong>
+        Uyku apnesi, işitme kaybı, sık kulak enfeksiyonu, ilaçlara yanıtsız büyük adenoid veya konuşma gecikmesi durumunda cerrahi düşünülür.
+      </div>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--amber-l)"><span class="ei">❓</span><h3>Sık Sorulan Sorular</h3></div>
+    <div class="sc-body">
+      <p class="sub-label">Geniz eti alınırsa bağışıklık zayıflar mı?</p>
+      <p style="margin-bottom:10px">Hayır. Diğer lenf dokuları görevi devralır, bağışıklık olumsuz etkilenmez.</p>
+      <p class="sub-label">Tekrar büyür mü?</p>
+      <p>Nadiren büyüyebilir; özellikle küçük yaşta ameliyat edilenlerde oran biraz daha yüksektir.</p>
+    </div>
+  </div>
+
+  <div class="dnote"><strong>Hekimden Not</strong>Geniz eti büyüklüğü tek başına ameliyat endikasyonu değildir. Çocuğun belirtilerinin günlük yaşamı ne kadar etkilediği esas belirleyicidir.</div>
+
+</div></div>
+
+<!-- ══════════════════ BÜYÜME & GELİŞME ══════════════════ -->
+<div id="gelisim" class="page">
+<div class="cb">
+
+  <div class="al al-teal">
+    <strong>📏 Neden Takip Ediyoruz?</strong>
+    Düzenli büyüme izlemi çocuğun genel sağlık durumunu yansıtır. Erken saptanan büyüme sorunlarının büyük çoğunluğu tedavi edilebilir.
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--teal-l)"><span class="ei">📊</span><h3>Persentil Nedir?</h3></div>
+    <div class="sc-body">
+      <p style="margin-bottom:10px">Aynı yaş ve cinsteki 100 çocuk içinde sizin çocuğunuzun kaçıncı sırada yer aldığını gösterir.</p>
+      <div class="stat-row">
+        <div class="stat-pill" style="background:var(--green-l)">
+          <span class="sv" style="color:var(--green)">3–97</span>
+          <span class="sl" style="color:var(--green)">Normal aralık</span>
+        </div>
+        <div class="stat-pill" style="background:var(--amber-l)">
+          <span class="sv" style="color:var(--amber)">&lt;3</span>
+          <span class="sl" style="color:var(--amber)">Kısa / Düşük</span>
+        </div>
+        <div class="stat-pill" style="background:var(--red-l)">
+          <span class="sv" style="color:var(--red)">&gt;97</span>
+          <span class="sl" style="color:var(--red)">Uzun / Fazla</span>
+        </div>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:8px">Tek bir ölçüm değil, zaman içindeki değişim önemlidir. Kanalda ilerleme sağlıklı büyümenin göstergesidir.</p>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--blue-l)"><span class="ei">📅</span><h3>Rutin Kontrol Takvimi</h3></div>
+    <div class="sc-body">
+      <div class="tw">
+        <table>
+          <thead><tr><th>Dönem</th><th>Sıklık</th><th>Değerlendirme</th></tr></thead>
+          <tbody>
+            <tr><td>0–6 ay</td><td>Her ay</td><td>Boy, ağırlık, baş çevresi</td></tr>
+            <tr><td>6–12 ay</td><td>2 ayda bir</td><td>Motor gelişim, beslenme</td></tr>
+            <tr><td>1–2 yaş</td><td>3–4 ayda bir</td><td>Dil, yürüme, sosyal</td></tr>
+            <tr><td>2–6 yaş</td><td>Yılda 2</td><td>Boy, ağırlık, göz</td></tr>
+            <tr><td>6+ yaş</td><td>Yılda 1</td><td>Büyüme hızı, puberte</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--amber-l)"><span class="ei">🚩</span><h3>Endişe Verici Durumlar</h3></div>
+    <div class="sc-body">
+      <ul>
+        <li>2 ardışık kontrolde persentil kanalından belirgin sapma</li>
+        <li>0–3 yaş baş çevresinin normalden sapması</li>
+        <li>6. ayda oturamama, 12. ayda tutunarak yürüyememe</li>
+        <li>18. ayda tek kelime, 24. ayda 2 kelimeli cümle kuramama</li>
+        <li>Göz teması eksikliği, sosyal gülümseme yokluğu</li>
+        <li>Ani ve beklenmedik kilo kaybı</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--green-l)"><span class="ei">💡</span><h3>Gelişimi Desteklemek İçin</h3></div>
+    <div class="sc-body">
+      <ul>
+        <li>Bebeğinizle bol bol konuşun; dil gelişimi için en önemli etken yetişkin sesidir</li>
+        <li>Kitap okuma alışkanlığını erken başlatın</li>
+        <li>Ekran süresi: 18 ay öncesinde sıfır, 2 yaşa kadar minimum</li>
+        <li>Aktif oyun zamanı motor gelişimi destekler</li>
+        <li>Düzenli ve yeterli uyku büyüme hormonu için kritiktir</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="dnote"><strong>Hekimden Not</strong>Boy kısalığı çoğunlukla ailesel kökenlidir. Ancak bazı durumlarda altta yatan tıbbi nedenler bulunabilir. Şüphe halinde birlikte araştıralım.</div>
+
+</div></div>
+
+<!-- ══════════════════ BESLENME ══════════════════ -->
+<div id="beslenme" class="page">
+<div class="cb">
+  <div class="tab-row">
+    <button class="tab-btn active" onclick="switchTab(event,'b6')">6–12 Ay</button>
+    <button class="tab-btn" onclick="switchTab(event,'b12')">12–18 Ay</button>
+    <button class="tab-btn" onclick="switchTab(event,'b18')">18–24 Ay</button>
+  </div>
+
+  <!-- 6-12 AY -->
+  <div id="b6" class="tab-pane active">
+    <div class="al al-teal">
+      <strong>🤱 Temel İlke</strong>
+      İlk 6 ay sadece anne sütü önerilir. 6. aydan itibaren ek gıdalar başlanırken anne sütüne 2 yaşına kadar devam edilmelidir.
+    </div>
+    <div class="sc">
+      <div class="sc-head" style="background:var(--teal-l)"><span class="ei">✅</span><h3>6–8 Ay: Başlangıç Gıdaları</h3></div>
+      <div class="sc-body">
+        <ul>
+          <li>Sebze püreleri (havuç, kabak, patates vb.)</li>
+          <li>Meyve püreleri (elma, armut, muz, şeftali vb.)</li>
+          <li>Yoğurt (ev yapımı veya katkısız)</li>
+          <li>Pirinç unlu muhallebi (anne sütü/formül ile)</li>
+          <li>Yumurta sarısı (8. ayda, azar azar artırılır)</li>
+          <li>Et suyu/kemik suyu ile pişmiş sebze yemekleri</li>
+        </ul>
+      </div>
+    </div>
+    <div class="al al-warn">
+      <strong>⏱️ 3 Gün Kuralı</strong>
+      Yeni bir besine başlarken aynı gıdayı 3 gün verin, alerji belirtisi izleyin. Alerji etkisi ilk 72 saatte ortaya çıkar; bu sürede yeni gıda eklenmesi hangi ürüne alerji geliştiğini belirlemeyi zorlaştırır.
+    </div>
+    <div class="sc">
+      <div class="sc-head" style="background:var(--blue-l)"><span class="ei">🍖</span><h3>8–10 Ay: Genişletme Dönemi</h3></div>
+      <div class="sc-body">
+        <p style="font-size:12.5px;color:var(--blue);font-weight:700;margin-bottom:6px">Püreden ezilmişe, parmakla tutulabilire geçilir</p>
+        <ul>
+          <li>Yumurta sarısından tam yumurtaya geçiş</li>
+          <li>Kıyma, haşlanmış tavuk, balık (kılçıksız, iyi pişmiş)</li>
+          <li>Tam buğday ekmeği, makarna, bulgur, mercimek</li>
+          <li>Zeytinyağı (çiğ olarak yemeklere)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="sc-head" style="background:var(--purple-l)"><span class="ei">🏡</span><h3>10–12 Ay: Aile Sofrasına Geçiş</h3></div>
+      <div class="sc-body">
+        <ul>
+          <li>Az tuzlu, az baharatlı aile yemeklerinden ayrılan porsiyon</li>
+          <li>Sebze yemekleri, etli yemekler, kuru baklagiller</li>
+          <li>Ev yapımı köfte, balık, omlet</li>
+          <li>Tam buğday ekmeği, az tuzlu peynir</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="sc-head" style="background:var(--red-l)"><span class="ei">🚫</span><h3>Kaçınılması Gerekenler</h3></div>
+      <div class="sc-body">
+        <ul>
+          <li>Tuz ve şeker</li>
+          <li>Bal (1 yaşından önce kesinlikle — botulizm riski)</li>
+          <li>İnek/keçi sütü (1 yaşına kadar ana içecek olarak)</li>
+          <li>Bütün kuruyemiş ve bütün üzüm (3 yaşa kadar)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="sc-head"><span class="ei">📌</span><h3>Örnek Günlük Plan</h3></div>
+      <div class="sc-body">
+        <div class="tw">
+          <table>
+            <thead><tr><th>Öğün</th><th>İçerik</th></tr></thead>
+            <tbody>
+              <tr><td>Sabah</td><td>Anne sütü + yumurta, peynir, ekmek, sebze</td></tr>
+              <tr><td>Öğle</td><td>Sebze yemeği + yoğurt</td></tr>
+              <tr><td>Ara</td><td>Meyve püresi / dilimi</td></tr>
+              <tr><td>Akşam</td><td>Aile yemeği (tuzsuz porsiyon)</td></tr>
+              <tr><td>Gece</td><td>Anne sütü</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="dnote"><strong>Hekimden Not</strong>Bebek her öğün aynı miktarda yemeyebilir; zorlamayın, teklif edin. Demir ve D vitamini desteğini unutmayın.</div>
+  </div>
+
+  <!-- 12-18 AY -->
+  <div id="b12" class="tab-pane">
+    <div class="al al-teal">
+      <strong>🍽️ Temel Prensip</strong>
+      Sofraya katılım + Besin çeşitliliği + Kendi kendine beslenme. Sofradan ayrı yemek pişirmeye gerek yoktur.
+    </div>
+    <div class="sc">
+      <div class="sc-head" style="background:var(--teal-l)"><span class="ei">✅</span><h3>Önerilen Gıdalar</h3></div>
+      <div class="sc-body">
+        <p class="sub-label">Kahvaltı</p>
+        <p style="margin-bottom:10px">1 haşlanmış yumurta, az tuzlu peynir, zeytin ezmesi, tam buğday ekmeği, mevsim sebzeleri, ceviz içi (ezilmiş)</p>
+        <p class="sub-label">Öğle & Akşam</p>
+        <p style="margin-bottom:10px">Sebze yemekleri, kuru baklagiller, kıymalı/etli yemekler, ev köftesi, balık, fırında tavuk, zeytinyağlı yemekler</p>
+        <p class="sub-label">Süt & Ürünleri</p>
+        <p style="margin-bottom:10px">Günlük 400–500 ml süt + yoğurt + peynir toplamı yeterlidir</p>
+        <p class="sub-label">Ara Öğün</p>
+        <p>Yoğurt, meyve dilimi, ev yapımı kek/kıtırlar, az tuzlu kraker</p>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="sc-head" style="background:var(--red-l)"><span class="ei">🚫</span><h3>Kaçınılması Gerekenler</h3></div>
+      <div class="sc-body">
+        <ul>
+          <li>Şekerli gıdalar ve paketli atıştırmalıklar</li>
+          <li>Aşırı süt tüketimi (demir eksikliği riski)</li>
+          <li>Salam, sosis, sucuk gibi işlenmiş etler</li>
+          <li>Bütün kuruyemiş, üzüm, sert elma/havuç (3 yaşa kadar)</li>
+          <li>Aşırı tuzlu ve baharatlı yemekler</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="sc-head"><span class="ei">📌</span><h3>Örnek Beslenme Günlüğü</h3></div>
+      <div class="sc-body">
+        <div class="tw">
+          <table>
+            <thead><tr><th>Saat</th><th>Öğün</th><th>İçerik</th></tr></thead>
+            <tbody>
+              <tr><td>08:00</td><td>Kahvaltı</td><td>Yumurta, peynir, zeytin ezmesi, domates, ekmek</td></tr>
+              <tr><td>10:30</td><td>Ara</td><td>Muz/elma + tuzsuz kraker</td></tr>
+              <tr><td>12:30</td><td>Öğle</td><td>Kıymalı kabak, yoğurt, bulgur pilavı</td></tr>
+              <tr><td>15:30</td><td>Ara</td><td>Süt + ev yapımı kek</td></tr>
+              <tr><td>18:30</td><td>Akşam</td><td>Ev köftesi, haşlanmış sebze, ekmek</td></tr>
+              <tr><td>21:00</td><td>Gece</td><td>Anne sütü veya 200 ml süt</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="dnote"><strong>Hekimden Not</strong>Bu dönemde seçici yeme başlayabilir. Zorlamadan, sunumu çeşitlendirerek ilerleyin. D vitamini ve demir desteği 2 yaşa kadar devam ettirilmelidir.</div>
+  </div>
+
+  <!-- 18-24 AY -->
+  <div id="b18" class="tab-pane">
+    <div class="al al-teal">
+      <strong>🍽️ Temel Prensip</strong>
+      Sofraya tam katılım + Çeşitlilik + Kendi kendine beslenme. Döküp saçmak öğrenmenin bir parçasıdır.
+    </div>
+    <div class="sc">
+      <div class="sc-head" style="background:var(--teal-l)"><span class="ei">✅</span><h3>Önerilen Gıdalar</h3></div>
+      <div class="sc-body">
+        <p class="sub-label">Kahvaltı</p>
+        <p style="margin-bottom:10px">Tam yumurta, az tuzlu peynir, zeytin ezmesi, tahin-pekmez (1 tatlı kaşığı), tam buğday ekmeği, ince kıyılmış sebzeler, ceviz-badem (toz)</p>
+        <p class="sub-label">Öğle & Akşam</p>
+        <p style="margin-bottom:10px">Sebze yemekleri, et/tavuk/balık yemekleri, kuru baklagiller, ev köftesi. Balık haftada 1–2 kez.</p>
+        <p class="sub-label">Meyve & Sebze</p>
+        <p style="margin-bottom:10px">Günde en az 5 küçük porsiyon; meyve suyu yerine taze meyve dilimleri</p>
+        <p class="sub-label">Ara Öğün</p>
+        <p>Taze meyve, yoğurt, tam buğday kraker, ev yapımı muffin, fırınlanmış sebze çubukları</p>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="sc-head" style="background:var(--red-l)"><span class="ei">🚫</span><h3>Kaçınılması Gerekenler</h3></div>
+      <div class="sc-body">
+        <ul>
+          <li>Paketli ve şekerli gıdalar, meyve suları</li>
+          <li>İşlenmiş et ürünleri (salam, sosis, sucuk)</li>
+          <li>Aşırı tuzlu, baharatlı, acılı yiyecekler</li>
+          <li>Gazlı içecekler ve enerji içecekleri</li>
+          <li>Bütün fındık/fıstık/badem, patlamış mısır, bütün üzüm-kiraz (3 yaşa kadar)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="sc-head"><span class="ei">📌</span><h3>Örnek Beslenme Günlüğü</h3></div>
+      <div class="sc-body">
+        <div class="tw">
+          <table>
+            <thead><tr><th>Saat</th><th>Öğün</th><th>İçerik</th></tr></thead>
+            <tbody>
+              <tr><td>08:00</td><td>Kahvaltı</td><td>Yumurta, peynir, tahin-pekmez, zeytin, ekmek, sebze</td></tr>
+              <tr><td>10:30</td><td>Ara</td><td>Armut + tam buğday kraker</td></tr>
+              <tr><td>13:00</td><td>Öğle</td><td>Zeytinyağlı sebze+kıyma, bulgur, yoğurt</td></tr>
+              <tr><td>16:00</td><td>Ara</td><td>Meyveli yoğurt veya sebze çubukları</td></tr>
+              <tr><td>19:00</td><td>Akşam</td><td>Fırında somon, haşlanmış sebze, ekmek</td></tr>
+              <tr><td>21:00</td><td>İsteğe bağlı</td><td>200 ml ılık süt veya anne sütü</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="dnote"><strong>Hekimden Not</strong>18–24 ay döneminde büyüme hızı yavaşladığından iştah dalgalanmaları normaldir. D vitamini desteğine 2 yaşına kadar devam edin. Emzik ve biberon bu yaşta azaltılmalıdır.</div>
+  </div>
+
+</div></div>
+
+<!-- ══════════════════ ROTA & MENENJİT ══════════════════ -->
+<div id="asi" class="page">
+<div class="cb">
+
+  <div class="al al-teal">
+    <strong>💉 Aşılar Neden Önemli?</strong>
+    Aşılar çocuklarımızı ciddi hastalıklardan koruyan en etkili ve güvenli yöntemlerden biridir. Bireysel koruma sağlamanın yanı sıra toplum sağlığına büyük katkı sunar.
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--amber-l)"><span class="ei">🦠</span><h3>Rotavirüs Aşısı</h3></div>
+    <div class="sc-body">
+      <p class="sub-label" style="color:var(--amber)">Rotavirüs Nedir?</p>
+      <p style="margin-bottom:10px">Bebeklerde şiddetli ishal ve kusmaya neden olan çok bulaşıcı bir virüstür. Sıvı kaybı (dehidrasyon) nedeniyle hastaneye yatış gerektirebilir.</p>
+      <p class="sub-label" style="color:var(--amber)">Aşı Ne Sağlar?</p>
+      <ul style="margin-bottom:10px">
+        <li>Şiddetli ishal ve kusmayı önler</li>
+        <li>Hastalığın şiddetini ve sıklığını azaltır</li>
+        <li>Hastaneye yatış riskini düşürür</li>
+      </ul>
+      <p class="sub-label" style="color:var(--amber)">Nasıl Yapılır?</p>
+      <div class="al al-warn">Ağızdan damla şeklinde uygulanır. Genellikle 2 veya 3 doz halinde, bebeklik döneminin ilk aylarında yapılır.</div>
+      <p class="sub-label" style="color:var(--amber)">Yan Etkiler</p>
+      <ul>
+        <li>Çoğu bebek iyi tolere eder</li>
+        <li>Nadiren: hafif ateş, hafif ishal, huzursuzluk</li>
+        <li>Kısa sürede kendiliğinden geçer</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--red-l)"><span class="ei">🧠</span><h3>Menenjit Aşısı</h3></div>
+    <div class="sc-body">
+      <p class="sub-label" style="color:var(--red)">Menenjit Nedir?</p>
+      <p style="margin-bottom:10px">Beyni ve omuriliği saran zarların iltihaplanmasıdır. Bakteriyel menenjit çok tehlikeli olup işitme kaybı, beyin hasarı gibi kalıcı sonuçlara yol açabilir.</p>
+      <p class="sub-label" style="color:var(--red)">Aşı Türleri</p>
+      <div class="al al-danger">
+        <strong>MenACWY Aşısı</strong>
+        A, C, W ve Y grupları Neisseria meningitidis bakterisine karşı koruma sağlar. Genellikle 2 aydan itibaren başlanır.
+      </div>
+      <div class="al al-danger" style="margin-bottom:10px">
+        <strong>MenB Aşısı</strong>
+        B grubu meningokok bakterisine karşı koruma sağlar. Genellikle 2 aydan itibaren başlanır.
+      </div>
+      <p class="sub-label" style="color:var(--red)">Yan Etkiler</p>
+      <ul>
+        <li>Enjeksiyon yerinde kızarıklık, şişlik veya ağrı</li>
+        <li>Hafif ateş veya huzursuzluk olabilir</li>
+        <li>Kısa sürede geçer; ciddi yan etkiler çok nadirdir</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="sc-head" style="background:var(--blue-l)"><span class="ei">📋</span><h3>Aşı Takvimi Hakkında</h3></div>
+    <div class="sc-body">
+      <ul>
+        <li>Rotavirüs ve menenjit aşıları devlet takvimi dışında ek olarak uygulanır</li>
+        <li>Çocuğunuzun yaşına ve sağlık durumuna göre plan doktorunuzla yapılır</li>
+        <li>Aşıların birlikte uygulanması güvenlidir</li>
+        <li>Erken yaşta aşılanma daha iyi koruma sağlar</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="dnote"><strong>Hekimden Not — Uzm. Dr. Ömer Faruk Doğan</strong>Aşılar hakkında aklınıza takılan her türlü soru için lütfen bizimle iletişime geçmekten çekinmeyiniz. Çocuklarımızın sağlığı için hep birlikte çalışmaya devam edelim. Sağlıklı günler dileriz.</div>
+
+</div></div>
+
+<script>
+var pages={
+  inek:{title:'İnek Sütü Alerjisi',sub:'Belirtiler, diyet ve takip'},
+  gaz:{title:'Gazlı Bebek',sub:'Aile önerileri ve teknikler'},
+  rinit:{title:'Mevsimsel Alerjik Rinit',sub:'Tedavi ve takip süreci'},
+  geniz:{title:'Geniz Eti (Adenoid)',sub:'Genel bilgilendirme'},
+  gelisim:{title:'Büyüme & Gelişme Takibi',sub:'Persentil ve izlem'},
+  beslenme:{title:'Bebek Beslenme Önerileri',sub:'6–24 ay rehberi'},
+  asi:{title:'Rota & Menenjit Aşıları',sub:'Aşı bilgilendirmesi'}
+};
+function showPage(id,t,s){
+  document.getElementById('home').style.display='none';
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
+  document.getElementById(id).classList.add('active');
+  var info=pages[id]||{title:t||'',sub:s||''};
+  document.getElementById('hdr-title').textContent=info.title;
+  document.getElementById('hdr-sub').textContent=info.sub;
+  document.getElementById('hdr-back').style.display='flex';
+  window.scrollTo(0,0);
+}
+function showHome(){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
+  document.getElementById('home').style.display='block';
+  document.getElementById('hdr-title').textContent='Uzm. Dr. Ömer Faruk Doğan';
+  document.getElementById('hdr-sub').textContent='Çocuk Sağlığı ve Hastalıkları Uzmanı';
+  document.getElementById('hdr-back').style.display='none';
+  window.scrollTo(0,0);
+}
+function switchTab(e,id){
+  var container=document.getElementById(id).closest('.cb');
+  container.querySelectorAll('.tab-pane').forEach(function(p){p.classList.remove('active')});
+  container.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active')});
+  document.getElementById(id).classList.add('active');
+  e.target.classList.add('active');
+}
+</script>
+</body>
+</html>
